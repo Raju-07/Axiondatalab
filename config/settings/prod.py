@@ -69,7 +69,9 @@ WHITENOISE_MAX_AGE = 31536000
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 USE_X_FORWARDED_HOST = True
 
-SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", True)
+# Render sets RENDER=true and handles HTTP->HTTPS redirection at the edge.
+_default_ssl_redirect = not env_bool("RENDER", False)
+SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", _default_ssl_redirect)
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 
