@@ -41,8 +41,7 @@ Axiondatalab/
 │   ├── settings/
 │   │   ├── base.py               # Shared settings & brand config
 │   │   ├── dev.py                # Local development settings
-│   │   └── prod.py               # Strict production settings
-│   ├── asgi.py
+│   │   │   └── prod.py               # Production settings (Render / VPS)
 │   ├── urls.py
 │   └── wsgi.py
 ├── core/
@@ -56,9 +55,6 @@ Axiondatalab/
 │   ├── urls.py
 │   ├── utils.py                  # IP extraction, sanitization, SMTP/Resend
 │   └── views.py
-├── deploy/
-│   ├── gunicorn.service          # Hardened systemd unit
-│   └── nginx.conf                # Rate-limited Nginx + Cloudflare Real-IP
 ├── static/
 │   ├── css/app.min.css           # Compiled minified Tailwind stylesheet
 │   ├── img/favicon.svg
@@ -210,27 +206,13 @@ Configure **either** SMTP (`EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL
 sudo chown -R www-data:www-data /srv/axiondatalab
 ```
 
-### 5. Install Gunicorn systemd unit
+### 5. Run on Render (Free Web Service)
 
-```bash
-sudo cp deploy/gunicorn.service /etc/systemd/system/axiondatalab.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now axiondatalab.service
-sudo systemctl status axiondatalab.service
-```
+- **Build Command:** `bash build.sh`
+- **Start Command:** `gunicorn config.wsgi:application --bind 0.0.0.0:$PORT`
+- **Environment Variables:** `DJANGO_SETTINGS_MODULE=config.settings.prod`, `DEBUG=False`, `SECURE_SSL_REDIRECT=False`, and `SECRET_KEY` (auto-generated via `render.yaml`).
 
-### 6. Configure Nginx & TLS
-
-```bash
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/axiondatalab.conf
-sudo ln -s /etc/nginx/sites-available/axiondatalab.conf /etc/nginx/sites-enabled/axiondatalab.conf
-sudo nginx -t
-sudo systemctl reload nginx
-```
-
-Obtain a TLS certificate with Certbot (or configure a Cloudflare Origin Certificate at the paths referenced in `deploy/nginx.conf`).
-
-### 7. Verify live endpoints
+### 6. Verify live endpoints
 
 - Confirm public pages return `200 OK` over HTTPS.
 - Confirm `https://axiondatalab.com/robots.txt` disallows `/status/` and your `ADMIN_URL_PATH`.
