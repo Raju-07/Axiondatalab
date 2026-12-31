@@ -1,0 +1,42 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ SITE_NAME }} — Global B2B Market Research &amp; Data Collection{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Programmatic market research, B2B and consumer panel sampling across 50+ countries. ESOMAR and GDPR aligned data collection by {{ SITE_NAME }}.{% endblock %}">
+  {% block meta_robots %}<meta name="robots" content="index, follow">{% endblock %}
+  <link rel="canonical" href="{% block canonical_url %}{{ CANONICAL_URL }}{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+
+  <!-- Open Graph -->
+  <meta property="og:site_name" content="{{ SITE_NAME }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ SITE_NAME }} — Global B2B Market Research &amp; Data Collection{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Programmatic market research, B2B and consumer panel sampling across 50+ countries.{% endblock %}">
+  <meta property="og:url" content="{% block og_url %}{{ CANONICAL_URL }}{% endblock %}">
+
+  <!-- Theme initialization (runs before paint to avoid flash) -->
+  <script src="{% static 'js/theme-init.js' %}"></script>
+
+  <!-- Compiled minified Tailwind CSS -->
+  <link rel="stylesheet" href="{% static 'css/app.min.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="flex min-h-screen flex-col">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-sm focus:border focus:border-brand focus:bg-canvas-light focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900 dark:focus:bg-canvas-darkSurface dark:focus:text-slate-100">
+    Skip to main content
+  </a>
+
+  {% include "includes/header.html" %}
+
+  <main id="main-content" class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "includes/footer.html" %}
+
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

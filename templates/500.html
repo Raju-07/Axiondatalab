@@ -1,0 +1,27 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Server Error (500) — Axion Data Lab</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <script src="{% static 'js/theme-init.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/app.min.css' %}">
+</head>
+<body class="flex min-h-screen flex-col items-center justify-center bg-canvas-light px-4 py-16 text-slate-900 dark:bg-canvas-dark dark:text-slate-100">
+  <main class="w-full max-w-xl rounded-sm border border-line-light bg-canvas-light p-8 sm:p-10 dark:border-line-dark dark:bg-canvas-darkSurface">
+    <p class="section-eyebrow">Error 500</p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+      Temporary Service Interruption
+    </h1>
+    <p class="mt-4 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      An unexpected error occurred while processing your request. Our engineering team has been alerted. Please try again shortly or reach out to
+      <a href="mailto:partners@axiondatalab.com" class="font-medium text-brand underline dark:text-brand-darkText">partners@axiondatalab.com</a>.
+    </p>
+    <div class="mt-8">
+      <a href="/" class="btn-primary">Return Home</a>
+    </div>
+  </main>
+</body>
+</html>

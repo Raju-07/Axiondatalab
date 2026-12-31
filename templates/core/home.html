@@ -1,0 +1,200 @@
+{% extends "base.html" %}
+
+{% block title %}{{ SITE_NAME }} — Enterprise B2B Market Research &amp; Panel Sampling{% endblock %}
+{% block meta_description %}Connecting global brands with verified respondents at scale. Programmatic market research, B2B and consumer panel sampling across 50+ countries.{% endblock %}
+{% block og_title %}{{ SITE_NAME }} — Connecting Global Brands with Verified Respondents at Scale{% endblock %}
+{% block og_description %}Programmatic market research, B2B &amp; consumer panel sampling across 50+ countries.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="border-b border-line-light bg-canvas-light dark:border-line-dark dark:bg-canvas-dark">
+  <div class="container-site py-20 sm:py-24 lg:py-28">
+    <div class="max-w-3xl">
+      <p class="section-eyebrow">Global Programmatic Data Collection</p>
+      <h1 class="mt-4 text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl dark:text-slate-100">
+        Connecting Global Brands with Verified Respondents at Scale
+      </h1>
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+        Programmatic market research, B2B &amp; consumer panel sampling across 50+ countries.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+        <a href="{% url 'core:contact' %}" class="btn-primary">
+          Partner With Us
+        </a>
+        <a href="{% url 'core:coverage' %}" class="inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-brand-hover dark:text-brand-darkText dark:hover:text-white">
+          Explore Global Coverage
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats / Highlights Bar (Flat hairline-bordered grid) -->
+<section class="border-b border-line-light bg-canvas-subtle dark:border-line-dark dark:bg-canvas-darkSurface" aria-label="Key metrics">
+  <div class="container-site">
+    <dl class="grid grid-cols-1 divide-y divide-line-light sm:grid-cols-3 sm:divide-x sm:divide-y-0 dark:divide-line-dark">
+      <div class="py-8 sm:pr-8 lg:py-10">
+        <dt class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          Panel Footprint
+        </dt>
+        <dd class="mt-2 flex items-baseline gap-2.5">
+          <span class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">10M+</span>
+          <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Global Reach</span>
+        </dd>
+      </div>
+      <div class="py-8 sm:px-8 lg:py-10">
+        <dt class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          Verification Standard
+        </dt>
+        <dd class="mt-2 flex items-baseline gap-2.5">
+          <span class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">99%</span>
+          <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Data Quality &amp; Fraud Checks</span>
+        </dd>
+      </div>
+      <div class="py-8 sm:pl-8 lg:py-10">
+        <dt class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          Field Operations
+        </dt>
+        <dd class="mt-2 flex items-baseline gap-2.5">
+          <span class="text-3xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">24/7</span>
+          <span class="text-sm font-medium text-slate-600 dark:text-slate-300">Fast Turnaround</span>
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- Methodology Overview -->
+<section class="border-b border-line-light bg-canvas-light py-20 dark:border-line-dark dark:bg-canvas-dark">
+  <div class="container-site">
+    <div class="max-w-2xl">
+      <p class="section-eyebrow">Research Methodology</p>
+      <h2 class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+        A disciplined three-stage fieldwork process
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+        Built for research agencies, management consultancies, and enterprise insights teams that require predictable timelines and defensible sample integrity.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+      <!-- Step 01 -->
+      <article class="surface-card flex flex-col p-6 sm:p-7">
+        <span class="font-mono text-xs font-semibold tracking-widest text-brand dark:text-brand-darkText">01</span>
+        <h3 class="mt-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          Project Scoping &amp; Feasibility
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Rapid incidence assessment, market-by-market quota planning, CPI modeling, and questionnaire length review prior to launch.
+        </p>
+      </article>
+
+      <!-- Step 02 -->
+      <article class="surface-card flex flex-col p-6 sm:p-7">
+        <span class="font-mono text-xs font-semibold tracking-widest text-brand dark:text-brand-darkText">02</span>
+        <h3 class="mt-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          Programmatic Fieldwork &amp; Verification
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Automated routing across double opt-in supply paired with Geo-IP checks, digital fingerprinting, and real-time bot screening.
+        </p>
+      </article>
+
+      <!-- Step 03 -->
+      <article class="surface-card flex flex-col p-6 sm:p-7">
+        <span class="font-mono text-xs font-semibold tracking-widest text-brand dark:text-brand-darkText">03</span>
+        <h3 class="mt-4 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          Quality-Checked Delivery
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Continuous pacing reports, automated reconciliation of completes and quotas, and clean validated datasets ready for analysis.
+        </p>
+      </article>
+    </div>
+
+    <!-- Restrained Compliance Strip -->
+    <div class="mt-12 flex flex-col gap-4 border border-line-light bg-canvas-subtle px-6 py-5 sm:flex-row sm:items-center sm:justify-between dark:border-line-dark dark:bg-canvas-darkSurface">
+      <div class="flex items-start gap-3 sm:items-center">
+        <svg class="mt-0.5 h-5 w-5 shrink-0 text-brand sm:mt-0 dark:text-brand-darkText" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+          <path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+        <p class="text-sm text-slate-700 dark:text-slate-300">
+          <span class="font-semibold text-slate-900 dark:text-slate-100">Compliance-First Governance:</span>
+          Data collection workflows aligned with <strong>ESOMAR</strong> market research guidelines and <strong>GDPR</strong> privacy principles.
+        </p>
+      </div>
+      <a href="{% url 'core:privacy_policy' %}" class="shrink-0 text-xs font-semibold uppercase tracking-wider text-brand hover:underline dark:text-brand-darkText">
+        View Privacy Framework
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Capabilities Snapshot -->
+<section class="border-b border-line-light bg-canvas-subtle py-20 dark:border-line-dark dark:bg-canvas-darkSurface">
+  <div class="container-site">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div class="max-w-xl">
+        <p class="section-eyebrow">Core Capabilities</p>
+        <h2 class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-100">
+          Structured sample supply for complex studies
+        </h2>
+      </div>
+      <a href="{% url 'core:services' %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:underline dark:text-brand-darkText">
+        Explore all services
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <div class="mt-10 divide-y divide-line-light border border-line-light bg-canvas-light dark:divide-line-dark dark:border-line-dark dark:bg-canvas-dark">
+      <div class="grid grid-cols-1 gap-3 p-6 md:grid-cols-12 md:items-center md:gap-6">
+        <h3 class="text-base font-semibold text-slate-900 md:col-span-4 dark:text-slate-100">
+          Global Quantitative Sampling
+        </h3>
+        <p class="text-sm leading-relaxed text-slate-600 md:col-span-8 dark:text-slate-400">
+          Multi-market B2C and B2B respondent access across the United States, United Kingdom, Canada, continental Europe, and APAC.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-3 p-6 md:grid-cols-12 md:items-center md:gap-6">
+        <h3 class="text-base font-semibold text-slate-900 md:col-span-4 dark:text-slate-100">
+          B2B &amp; Niche Audience Targeting
+        </h3>
+        <p class="text-sm leading-relaxed text-slate-600 md:col-span-8 dark:text-slate-400">
+          Precision profiling for IT decision-makers, healthcare professionals, business owners, and finance executives with low-incidence screening.
+        </p>
+      </div>
+      <div class="grid grid-cols-1 gap-3 p-6 md:grid-cols-12 md:items-center md:gap-6">
+        <h3 class="text-base font-semibold text-slate-900 md:col-span-4 dark:text-slate-100">
+          Survey Programming &amp; Data Validation
+        </h3>
+        <p class="text-sm leading-relaxed text-slate-600 md:col-span-8 dark:text-slate-400">
+          End-to-end link routing, automated redirect reconciliation, IP and bot filtering, and real-time quota controls.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final Corporate CTA -->
+<section class="bg-canvas-light py-16 sm:py-20 dark:bg-canvas-dark">
+  <div class="container-site">
+    <div class="flex flex-col items-start justify-between gap-6 border border-line-light bg-canvas-subtle p-8 sm:p-10 lg:flex-row lg:items-center dark:border-line-dark dark:bg-canvas-darkSurface">
+      <div class="max-w-2xl">
+        <h2 class="text-xl font-semibold tracking-tight text-slate-900 sm:text-2xl dark:text-slate-100">
+          Planning a multi-market or B2B study?
+        </h2>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Send us your target markets, incidence rate, and field timeline for a rapid feasibility and pricing assessment.
+        </p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="btn-primary shrink-0">
+        Request Feasibility Quote
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

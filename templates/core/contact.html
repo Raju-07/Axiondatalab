@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Us — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Partner with {{ SITE_NAME }} for global B2B and consumer market research sampling. Request feasibility quotes or contact {{ CONTACT_EMAIL }}.{% endblock %}
+{% block og_title %}Contact {{ SITE_NAME }}{% endblock %}
+{% block og_description %}Submit a feasibility request or partnership inquiry directly to our global operations team.{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="border-b border-line-light bg-canvas-subtle py-16 sm:py-20 dark:border-line-dark dark:bg-canvas-darkSurface">
+  <div class="container-site">
+    <div class="max-w-3xl">
+      <p class="section-eyebrow">Partnerships &amp; Feasibility</p>
+      <h1 class="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
+        Partner With {{ SITE_NAME }}
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
+        Share your study parameters, target markets, and timelines. Our research operations team responds to B2B inquiries within one business day.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Form & Direct Details -->
+<section class="bg-canvas-light py-16 sm:py-20 dark:bg-canvas-dark">
+  <div class="container-site">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <!-- Form Column -->
+      <div class="lg:col-span-7">
+        {% if messages %}
+          <div class="mb-6 space-y-3" role="status" aria-live="polite">
+            {% for message in messages %}
+              <div class="flex items-start gap-3 rounded-sm border border-emerald-300 bg-emerald-50 px-4 py-3.5 text-sm text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200">
+                <svg class="mt-0.5 h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+                  <path d="M5 13l4 4L19 7"/>
+                </svg>
+                <span>{{ message }}</span>
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        {% if form.non_field_errors %}
+          <div class="mb-6 rounded-sm border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900 dark:bg-red-950/60 dark:text-red-200" role="alert">
+            {% for error in form.non_field_errors %}
+              <p>{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <form method="post" action="{% url 'core:contact' %}" novalidate class="surface-card space-y-6 p-6 sm:p-8">
+          {% csrf_token %}
+
+          <!-- Hidden Honeypot Field (Anti-Spam) -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="{{ form.website.id_for_label }}">Leave this field empty</label>
+            {{ form.website }}
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <!-- Name -->
+            <div>
+              <label for="{{ form.name.id_for_label }}" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                Name <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+              {{ form.name }}
+              {% if form.name.errors %}
+                <p class="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" role="alert">
+                  {{ form.name.errors.0 }}
+                </p>
+              {% endif %}
+            </div>
+
+            <!-- Company Name -->
+            <div>
+              <label for="{{ form.company_name.id_for_label }}" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+                Company Name <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+              </label>
+              {{ form.company_name }}
+              {% if form.company_name.errors %}
+                <p class="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" role="alert">
+                  {{ form.company_name.errors.0 }}
+                </p>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Work Email -->
+          <div>
+            <label for="{{ form.work_email.id_for_label }}" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              Work Email <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+            </label>
+            {{ form.work_email }}
+            {% if form.work_email.errors %}
+              <p class="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" role="alert">
+                {{ form.work_email.errors.0 }}
+              </p>
+            {% endif %}
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="{{ form.message.id_for_label }}" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              Message <span class="text-red-600 dark:text-red-400" aria-hidden="true">*</span>
+            </label>
+            {{ form.message }}
+            {% if form.message.errors %}
+              <p class="mt-1.5 text-xs font-medium text-red-700 dark:text-red-400" role="alert">
+                {{ form.message.errors.0 }}
+              </p>
+            {% endif %}
+          </div>
+
+          <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
+            <button type="submit" class="btn-primary">
+              Submit Inquiry
+            </button>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              Protected by our <a href="{% url 'core:privacy_policy' %}" class="underline hover:text-slate-900 dark:hover:text-slate-200">Privacy Policy</a>.
+            </p>
+          </div>
+        </form>
+      </div>
+
+      <!-- Direct Contact Column -->
+      <aside class="space-y-6 lg:col-span-5">
+        <div class="border border-line-light bg-canvas-subtle p-6 sm:p-8 dark:border-line-dark dark:bg-canvas-darkSurface">
+          <h2 class="text-base font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+            Direct Partnerships Desk
+          </h2>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Prefer email? Reach our bids and feasibility team directly for multi-market RFQs, panel partnerships, or security documentation.
+          </p>
+          <div class="mt-6 border-t border-line-light pt-5 dark:border-line-dark">
+            <p class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+              Official Contact Email
+            </p>
+            <a href="mailto:{{ CONTACT_EMAIL }}" class="mt-1.5 inline-block text-base font-semibold text-brand hover:underline dark:text-brand-darkText">
+              {{ CONTACT_EMAIL }}
+            </a>
+          </div>
+        </div>
+
+        <div class="border border-line-light bg-canvas-light p-6 sm:p-8 dark:border-line-dark dark:bg-canvas-darkSurface">
+          <h2 class="text-sm font-semibold uppercase tracking-widest text-slate-900 dark:text-slate-100">
+            Helpful Details for Faster Feasibility
+          </h2>
+          <ul class="mt-4 space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-brand dark:bg-brand-darkText" aria-hidden="true"></span>
+              <span>Target countries and languages required</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-brand dark:bg-brand-darkText" aria-hidden="true"></span>
+              <span>Audience definition (B2B role or B2C criteria)</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-brand dark:bg-brand-darkText" aria-hidden="true"></span>
+              <span>Estimated sample size (N), LOI, and expected IR</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 bg-brand dark:bg-brand-darkText" aria-hidden="true"></span>
+              <span>Preferred launch date and closing deadline</span>
+            </li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

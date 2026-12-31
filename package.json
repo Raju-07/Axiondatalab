@@ -1,0 +1,13 @@
+{
+  "name": "axion-data-lab-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend build configuration for Axion Data Lab B2B corporate site",
+  "scripts": {
+    "build:css": "tailwindcss -i ./assets/css/input.css -o ./static/css/app.min.css --minify",
+    "watch:css": "tailwindcss -i ./assets/css/input.css -o ./static/css/app.min.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

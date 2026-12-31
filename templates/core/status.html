@@ -1,0 +1,50 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status Recorded: {{ status_label }} — {{ SITE_NAME }}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <script src="{% static 'js/theme-init.js' %}"></script>
+  <link rel="stylesheet" href="{% static 'css/app.min.css' %}">
+</head>
+<body class="flex min-h-screen flex-col items-center justify-center bg-canvas-subtle px-4 py-12 text-slate-900 dark:bg-canvas-dark dark:text-slate-100">
+  <main class="w-full max-w-lg rounded-sm border border-line-light bg-canvas-light p-8 sm:p-10 dark:border-line-dark dark:bg-canvas-darkSurface">
+    <!-- Brand Header -->
+    <div class="border-b border-line-light pb-5 dark:border-line-dark">
+      {% include "includes/logo_svg.html" %}
+    </div>
+
+    <!-- Status Badge -->
+    <div class="mt-6">
+      <span class="inline-block rounded-sm border px-2.5 py-1 text-xs font-semibold uppercase tracking-wider {{ status_badge_class }}">
+        {{ status_label }}
+      </span>
+    </div>
+
+    <!-- Confirmation Copy -->
+    <h1 class="mt-4 text-2xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+      {{ status_heading }}
+    </h1>
+    <p class="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+      {{ status_description }}
+    </p>
+
+    {% if pid %}
+    <div class="mt-6 rounded-sm border border-line-light bg-canvas-subtle px-4 py-3 dark:border-line-dark dark:bg-canvas-dark">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+        Reference ID
+      </p>
+      <p class="mt-1 break-all font-mono text-sm font-medium text-slate-900 dark:text-slate-100">
+        {{ pid }}
+      </p>
+    </div>
+    {% endif %}
+
+    <p class="mt-8 border-t border-line-light pt-5 text-xs text-slate-500 dark:border-line-dark dark:text-slate-400">
+      &copy; {% now "Y" %} {{ SITE_NAME }} &middot; {{ SITE_DOMAIN }}
+    </p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<header class="sticky top-0 z-40 border-b border-line-light bg-canvas-light dark:border-line-dark dark:bg-canvas-dark">
+  <div class="container-site">
+    <div class="flex h-16 items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="{% url 'core:home' %}" class="inline-flex items-center py-1" aria-label="{{ SITE_NAME }} Home">
+        {% include "includes/logo_svg.html" %}
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex md:items-center md:gap-7" aria-label="Primary navigation">
+        <a href="{% url 'core:home' %}" class="text-sm font-medium transition-colors {% if active_nav == 'home' %}text-brand dark:text-brand-darkText{% else %}text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white{% endif %}">
+          Home
+        </a>
+        <a href="{% url 'core:services' %}" class="text-sm font-medium transition-colors {% if active_nav == 'services' %}text-brand dark:text-brand-darkText{% else %}text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white{% endif %}">
+          Services
+        </a>
+        <a href="{% url 'core:coverage' %}" class="text-sm font-medium transition-colors {% if active_nav == 'coverage' %}text-brand dark:text-brand-darkText{% else %}text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white{% endif %}">
+          Global Coverage
+        </a>
+        <a href="{% url 'core:contact' %}" class="text-sm font-medium transition-colors {% if active_nav == 'contact' %}text-brand dark:text-brand-darkText{% else %}text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white{% endif %}">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          data-theme-toggle
+          aria-pressed="false"
+          aria-label="Switch to dark mode"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-line-light bg-canvas-light text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 dark:border-line-dark dark:bg-canvas-darkSurface dark:text-slate-300 dark:hover:border-slate-600 dark:hover:text-white"
+        >
+          <!-- Moon icon (shown in light mode) -->
+          <svg data-icon-moon class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <!-- Sun icon (shown in dark mode) -->
+          <svg data-icon-sun class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+        </button>
+
+        <a href="{% url 'core:contact' %}" class="btn-primary hidden sm:inline-flex !py-2 !px-4">
+          Partner With Us
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          data-mobile-menu-toggle
+          aria-expanded="false"
+          aria-controls="mobile-navigation"
+          aria-label="Toggle navigation menu"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-line-light bg-canvas-light text-slate-700 hover:border-slate-400 hover:text-slate-900 dark:border-line-dark dark:bg-canvas-darkSurface dark:text-slate-200 dark:hover:border-slate-600 md:hidden"
+        >
+          <svg data-menu-open-icon class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg data-menu-close-icon class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <nav id="mobile-navigation" data-mobile-menu class="hidden border-t border-line-light bg-canvas-light dark:border-line-dark dark:bg-canvas-darkSurface md:hidden" aria-label="Mobile navigation">
+    <div class="container-site flex flex-col divide-y divide-line-light py-2 dark:divide-line-dark">
+      <a href="{% url 'core:home' %}" class="py-3 text-sm font-medium {% if active_nav == 'home' %}text-brand dark:text-brand-darkText{% else %}text-slate-700 dark:text-slate-200{% endif %}">
+        Home
+      </a>
+      <a href="{% url 'core:services' %}" class="py-3 text-sm font-medium {% if active_nav == 'services' %}text-brand dark:text-brand-darkText{% else %}text-slate-700 dark:text-slate-200{% endif %}">
+        Services
+      </a>
+      <a href="{% url 'core:coverage' %}" class="py-3 text-sm font-medium {% if active_nav == 'coverage' %}text-brand dark:text-brand-darkText{% else %}text-slate-700 dark:text-slate-200{% endif %}">
+        Global Coverage
+      </a>
+      <a href="{% url 'core:contact' %}" class="py-3 text-sm font-medium {% if active_nav == 'contact' %}text-brand dark:text-brand-darkText{% else %}text-slate-700 dark:text-slate-200{% endif %}">
+        Contact
+      </a>
+      <div class="py-3">
+        <a href="{% url 'core:contact' %}" class="btn-primary w-full">
+          Partner With Us
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>

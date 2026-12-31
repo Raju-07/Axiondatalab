@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  body {
+    @apply bg-canvas-light text-slate-900 font-sans antialiased dark:bg-canvas-dark dark:text-slate-100;
+  }
+
+  /* Ensure consistent crisp focus indicators for keyboard navigation */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand dark:outline-brand-darkText;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-site px-4 sm:px-6 lg:px-8;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-sm border border-brand bg-brand px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-brand-hover hover:bg-brand-hover active:bg-brand-active dark:border-[#2F5485] dark:bg-brand dark:hover:bg-brand-light;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-sm border border-line-light bg-canvas-light px-5 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-400 hover:bg-canvas-subtle dark:border-line-dark dark:bg-canvas-darkSurface dark:text-slate-100 dark:hover:border-slate-600 dark:hover:bg-canvas-darkElevated;
+  }
+
+  .section-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest text-brand dark:text-brand-darkText;
+  }
+
+  .surface-card {
+    @apply rounded-sm border border-line-light bg-canvas-light dark:border-line-dark dark:bg-canvas-darkSurface;
+  }
+
+  .legal-prose h2 {
+    @apply scroll-mt-24 text-lg font-semibold tracking-tight text-slate-900 dark:text-slate-100;
+  }
+
+  .legal-prose p {
+    @apply mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300;
+  }
+
+  .legal-prose ul {
+    @apply mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300;
+  }
+
+  .legal-prose a {
+    @apply font-medium text-brand underline decoration-brand/40 underline-offset-2 hover:decoration-brand dark:text-brand-darkText dark:decoration-brand-darkText/40 dark:hover:decoration-brand-darkText;
+  }
+
+  .hp-field {
+    position: absolute;
+    left: -10000px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}

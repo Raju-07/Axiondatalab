@@ -1,0 +1,37 @@
+[Unit]
+Description=Axion Data Lab Gunicorn WSGI Service
+Requires=network.target postgresql.service
+After=network.target postgresql.service
+
+[Service]
+Type=notify
+User=www-data
+Group=www-data
+WorkingDirectory=/srv/axiondatalab
+RuntimeDirectory=axiondatalab
+EnvironmentFile=/srv/axiondatalab/.env
+ExecStart=/srv/axiondatalab/.venv/bin/gunicorn \
+    --workers 3 \
+    --threads 2 \
+    --worker-class gthread \
+    --timeout 60 \
+    --graceful-timeout 30 \
+    --keep-alive 5 \
+    --bind unix:/run/axiondatalab/gunicorn.sock \
+    --access-logfile - \
+    --error-logfile - \
+    config.wsgi:application
+ExecReload=/bin/kill -s HUP $MAINPID
+KillMode=mixed
+Restart=on-failure
+RestartSec=5
+
+# Systemd hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/axiondatalab /run/axiondatalab
+
+[Install]
+WantedBy=multi-user.target

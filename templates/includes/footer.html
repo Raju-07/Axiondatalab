@@ -1,0 +1,99 @@
+<footer class="border-t border-line-light bg-canvas-subtle dark:border-line-dark dark:bg-canvas-darkSurface">
+  <div class="container-site py-12 lg:py-16">
+    <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand Summary -->
+      <div class="sm:col-span-2 lg:col-span-1">
+        <a href="{% url 'core:home' %}" class="inline-flex items-center" aria-label="{{ SITE_NAME }} Home">
+          {% include "includes/logo_svg.html" %}
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          Global B2B market research and programmatic data collection built on verified panel supply and rigorous quality controls.
+        </p>
+        <p class="mt-4 text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          ESOMAR &amp; GDPR Aligned Operations
+        </p>
+      </div>
+
+      <!-- Capabilities -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-slate-100">
+          Solutions
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href="{% url 'core:services' %}#quantitative-sampling" class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
+              Global Quantitative Sampling
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'core:services' %}#b2b-targeting" class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
+              B2B &amp; Niche Targeting
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'core:services' %}#data-validation" class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
+              Programming &amp; Validation
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'core:coverage' %}" class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
+              Global Panel Coverage
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Governance & Legal -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-slate-100">
+          Compliance &amp; Legal
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href="{% url 'core:coverage' %}#quality-pillars" class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
+              Data Quality Framework
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'core:privacy_policy' %}" class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
+              Privacy Policy
+            </a>
+          </li>
+          <li>
+            <a href="{% url 'core:terms_of_service' %}" class="text-slate-600 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">
+              Terms of Service
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Partnerships Contact -->
+      <div>
+        <h3 class="text-xs font-semibold uppercase tracking-widest text-slate-900 dark:text-slate-100">
+          Partnerships
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <li>
+            <a href="mailto:{{ CONTACT_EMAIL }}" class="font-medium text-brand hover:underline dark:text-brand-darkText">
+              {{ CONTACT_EMAIL }}
+            </a>
+          </li>
+          <li class="text-slate-600 dark:text-slate-400">
+            {{ SITE_DOMAIN }}
+          </li>
+          <li class="pt-1">
+            <a href="{% url 'core:contact' %}" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-900 hover:text-brand dark:text-slate-100 dark:hover:text-brand-darkText">
+              Request Feasibility Quote
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col gap-3 border-t border-line-light pt-6 text-xs text-slate-500 dark:border-line-dark dark:text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {% now "Y" %} {{ SITE_NAME }}. All rights reserved.</p>
+      <p>Enterprise Market Research &amp; Programmatic Panel Supply</p>
+    </div>
+  </div>
+</footer>

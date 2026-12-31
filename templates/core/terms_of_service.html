@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Terms of Service — {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}Standard B2B terms of service governing the use of {{ SITE_NAME }} market research sampling, website resources, and programmatic redirect infrastructure.{% endblock %}
+{% block og_title %}Terms of Service — {{ SITE_NAME }}{% endblock %}
+{% block og_description %}Commercial terms governing enterprise research partnerships and platform usage with {{ SITE_NAME }}.{% endblock %}
+
+{% block content %}
+<section class="border-b border-line-light bg-canvas-subtle py-14 sm:py-16 dark:border-line-dark dark:bg-canvas-darkSurface">
+  <div class="container-site">
+    <p class="section-eyebrow">Legal &amp; Compliance</p>
+    <h1 class="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl dark:text-slate-100">
+      Terms of Service
+    </h1>
+    <p class="mt-3 text-sm text-slate-600 dark:text-slate-400">
+      Last Updated: <span class="font-medium text-slate-900 dark:text-slate-200">{{ last_updated }}</span>
+    </p>
+  </div>
+</section>
+
+<section class="bg-canvas-light py-14 sm:py-16 dark:bg-canvas-dark">
+  <div class="container-site">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[240px_1fr] lg:gap-14">
+      <!-- Desktop TOC Sidebar -->
+      <aside class="lg:sticky lg:top-24 lg:self-start" aria-label="Table of contents">
+        <p class="text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+          On This Page
+        </p>
+        <nav class="mt-4 border-l border-line-light pl-4 dark:border-line-dark">
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#scope" class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">1. Scope of Services</a></li>
+            <li><a href="#acceptable-use" class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">2. Acceptable Use</a></li>
+            <li><a href="#intellectual-property" class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">3. Intellectual Property</a></li>
+            <li><a href="#confidentiality" class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">4. Confidentiality</a></li>
+            <li><a href="#liability" class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">5. Limitation of Liability</a></li>
+            <li><a href="#governing" class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">6. Governing Terms &amp; Updates</a></li>
+            <li><a href="#contact" class="text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-100">7. Legal Notices</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <!-- Terms Body -->
+      <article class="legal-prose max-w-3xl space-y-10">
+        <section id="scope">
+          <h2>1. Scope of Services</h2>
+          <p>
+            These Terms of Service govern access to and use of <strong>{{ SITE_DOMAIN }}</strong> and related B2B market research services provided by <strong>{{ SITE_NAME }}</strong>, including quantitative panel sampling, B2B and niche audience recruitment, survey routing, and redirect validation infrastructure.
+          </p>
+          <p>
+            Project-specific deliverables, incidence assumptions, pricing, timelines, and reconciliation policies are further defined in mutually executed Statements of Work (SOW), Master Services Agreements (MSA), or written email confirmations.
+          </p>
+        </section>
+
+        <section id="acceptable-use">
+          <h2>2. Acceptable Use</h2>
+          <p>
+            By accessing this website or integrating with our redirect endpoints, clients and partners agree not to:
+          </p>
+          <ul>
+            <li>Use our sampling infrastructure to collect sensitive personal data without appropriate lawful notice, explicit consent, and compliance approval.</li>
+            <li>Introduce malicious scripts, automated traffic, denial-of-service requests, or deceptive survey content targeting research participants.</li>
+            <li>Attempt to re-identify anonymized or pseudonymized respondents provided during market research fieldwork.</li>
+            <li>Access restricted administrative paths or interfere with the security and availability of our services.</li>
+          </ul>
+        </section>
+
+        <section id="intellectual-property">
+          <h2>3. Intellectual Property</h2>
+          <p>
+            All brand assets, logos, website copy, software, routing workflows, and documentation published on {{ SITE_DOMAIN }} are the intellectual property of {{ SITE_NAME }} or its licensors and are protected under applicable copyright and trademark laws.
+          </p>
+          <p>
+            Upon full payment for contracted research services, clients retain ownership of their proprietary survey questionnaires and final project-specific research datasets delivered under the applicable engagement agreement.
+          </p>
+        </section>
+
+        <section id="confidentiality">
+          <h2>4. Confidentiality</h2>
+          <p>
+            Both parties agree to treat non-public business information, pricing schedules, feasibility specifications, survey instruments, and panel partner metrics exchanged during negotiations or active projects as strictly confidential. Confidential information may only be disclosed to personnel or subcontractors with a direct need to know who are bound by equivalent confidentiality obligations.
+          </p>
+        </section>
+
+        <section id="liability">
+          <h2>5. Limitation of Liability</h2>
+          <p>
+            This website and general informational resources are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis. While {{ SITE_NAME }} applies industry-standard quality controls and anti-fraud screening, we do not warrant uninterrupted access or absolute error-free operation of third-party networks.
+          </p>
+          <p>
+            To the maximum extent permitted by applicable law, {{ SITE_NAME }} shall not be liable for any indirect, incidental, consequential, or special damages, including loss of revenue, profits, or business opportunity. Total aggregate liability arising under any commercial engagement shall not exceed the fees paid to {{ SITE_NAME }} for the specific project giving rise to the claim.
+          </p>
+        </section>
+
+        <section id="governing">
+          <h2>6. Governing Terms &amp; Updates</h2>
+          <p>
+            In the event of a conflict between these Terms of Service and a signed Master Services Agreement or Statement of Work, the signed agreement shall take precedence. We reserve the right to update these terms periodically to reflect operational, regulatory, or legal developments; the effective date appears at the top of this page.
+          </p>
+          <p>
+            If any provision of these terms is found unenforceable, the remaining provisions shall remain in full force and effect.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>7. Legal Notices</h2>
+          <p>
+            Formal notices or questions regarding these Terms of Service should be directed to our partnerships and legal desk:
+          </p>
+          <div class="mt-4 rounded-sm border border-line-light bg-canvas-subtle p-5 text-sm dark:border-line-dark dark:bg-canvas-darkSurface">
+            <p class="!mt-0 font-semibold text-slate-900 dark:text-slate-100">{{ SITE_NAME }}</p>
+            <p class="!mt-1">Email: <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+            <p class="!mt-1">Domain: {{ SITE_DOMAIN }}</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</section>
+{% endblock %}
